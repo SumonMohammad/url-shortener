@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package shortener;
+
+option go_package = "urlshortener/pkg/grpc;grpc";
+
+
+service ShortenerService {
+  rpc Shorten (ShortenRequest) returns (ShortenResponse);
+  rpc Resolve (ResolveRequest) returns (ResolveResponse);
+}
+
+message ShortenRequest {
+  string long_url = 1;
+}
+
+message ShortenResponse {
+  string short_url = 1;
+}
+
+message ResolveRequest {
+  string code = 1;
+}
+
+message ResolveResponse {
+  string long_url = 1;
+}
